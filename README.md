@@ -57,3 +57,90 @@ EmoID/
 ├── .env                       # Variáveis de ambiente (credenciais do banco)
 ├── requirements.txt           # Dependências do projeto
 └── README.md                  # Este arquivo
+
+## Como executar localmente
+
+### 1. Pré-requisitos
+
+* Python 3.10 ou superior
+* PostgreSQL
+* FFmpeg
+* Câmera web, para os recursos de captura em tempo real
+
+No Linux, o FFmpeg pode ser instalado, por exemplo, com:
+
+```bash
+sudo apt update
+sudo apt install ffmpeg postgresql
+```
+
+### 2. Clonar e preparar o ambiente
+
+```bash
+git clone https://github.com/Thiagospc/EmoID.git
+cd EmoID
+
+python3 -m venv venv
+source venv/bin/activate
+
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 3. Configurar o PostgreSQL
+
+Crie um banco de dados e as tabelas utilizadas pelo projeto. Exemplo baseado no PostgreSQL:
+
+```sql
+CREATE TABLE alunos (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE aulas (
+    id SERIAL PRIMARY KEY,
+    nome_arquivo VARCHAR(255) NOT NULL,
+    duracao_segundos DOUBLE PRECISION,
+    data_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE registros_emocoes (
+    id SERIAL PRIMARY KEY,
+    aluno_id INTEGER REFERENCES alunos(id),
+    aula_id INTEGER REFERENCES aulas(id),
+    emocao VARCHAR(50) NOT NULL,
+    confianca DOUBLE PRECISION,
+    segundo_no_video DOUBLE PRECISION,
+    data_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+Copie o arquivo de exemplo de ambiente, caso exista um `.env.example`, ou crie o `.env` na raiz do projeto:
+
+```bash
+# .env
+HOST=localhost
+DB=nome_do_banco
+USUARIO=usuario_do_postgresql
+SENHA=senha_do_usuario
+```
+
+Preencha `DB`, `USUARIO` e `SENHA` com os dados da instalação local. O arquivo `.env` não deve ser enviado ao repositório.
+
+### 4. Executar a aplicação web
+
+A partir da raiz do projeto e com o ambiente virtual ativo:
+
+```bash
+python src/web/app.py
+```
+
+A aplicação estará disponível em `http://localhost:5000`.
+
+### 5. Executar pelo terminal
+
+Também é possível utilizar o menu de captura e cadastro de referências:
+
+```bash
+python3 src/main.py
+```

@@ -4,3 +4,4 @@ deepface
 tensorflow
 psycopg2-binary
 python-dotenv
+Flask
