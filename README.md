@@ -57,6 +57,7 @@ EmoID/
 ├── .env                       # Variáveis de ambiente (credenciais do banco)
 ├── requirements.txt           # Dependências do projeto
 └── README.md                  # Este arquivo
+```
 
 ## Como executar localmente
 
@@ -132,15 +133,8 @@ Preencha `DB`, `USUARIO` e `SENHA` com os dados da instalação local. O arquivo
 A partir da raiz do projeto e com o ambiente virtual ativo:
 
 ```bash
-python src/web/app.py
+python3 src/web/app.py
 ```
 
 A aplicação estará disponível em `http://localhost:5000`.
 
-### 5. Executar pelo terminal
-
-Também é possível utilizar o menu de captura e cadastro de referências:
-
-```bash
-python3 src/main.py
-```
